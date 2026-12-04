@@ -1,6 +1,6 @@
 * { box-sizing: border-box }
 body { margin: 0; background: #f7f3e9; color: #263e35; font: 16px/1.65 system-ui, sans-serif }
-header { background: #173e33; color: #fff8e7; text-align: center; padding: 44px 16px 30px }
+header { position: relative; background: radial-gradient(ellipse at 50% 0%, #245442 0%, #173e33 70%); cursor: pointer; user-select: none; color: #fff8e7; text-align: center; padding: 44px 16px 30px }
 header small { letter-spacing: 4px; color: #e7c78e }
 header p { margin: 8px }
 h1 { font-size: clamp(30px, 6vw, 54px); margin: 8px 0 }
@@ -58,6 +58,39 @@ progress { width: 100%; accent-color: #245442 }
 .add { margin-top: 8px; width: 100%; border-style: dashed }
 .remove { color: #a33; padding: 5px }
 
+/* ---------- 特效與互動 ---------- */
+#snow { position: fixed; inset: 0; width: 100vw; height: 100vh; pointer-events: none; z-index: 50 }
+.hinttap { font-size: 12px; color: #e7c78e99; letter-spacing: 1px }
+.twinkle { display: inline-block; animation: twinkle 2.4s ease-in-out infinite }
+.twinkle + .twinkle, small .twinkle:last-child { animation-delay: 1.2s }
+@keyframes twinkle { 0%, 100% { opacity: 1; transform: scale(1) rotate(0) } 50% { opacity: .35; transform: scale(.7) rotate(45deg) } }
+nav .icon { font-size: 18px; line-height: 1; padding: 8px 11px }
+nav .icon[aria-pressed=false] { opacity: .45 }
+nav button { transition: transform .15s, background .2s }
+nav button:active, .editbar button:active { transform: scale(.94) }
+
+details, article { transition: transform .2s ease, box-shadow .2s ease }
+@media (hover: hover) {
+  details:hover, article:hover { transform: translateY(-2px); box-shadow: 0 6px 18px #173e3314 }
+}
+details[open] > div { animation: drop .3s ease }
+@keyframes drop { from { opacity: 0; transform: translateY(-6px) } to { opacity: 1; transform: none } }
+.date { transition: background .25s, color .25s }
+details[open] .date { background: #173e33; color: #fff8e7 }
+summary:after { transition: transform .25s }
+details[open] summary:after { transform: rotate(180deg) }
+.slot { transition: background .15s }
+@media (hover: hover) { .slot:hover { background: #faf7ef } }
+main section:not([hidden]) { animation: fadein .35s ease }
+@keyframes fadein { from { opacity: 0; transform: translateY(8px) } to { opacity: 1; transform: none } }
+#tasks label { padding: 4px 6px; border-radius: 8px; transition: background .2s, color .2s; cursor: pointer }
+#tasks label:has(input:checked) { color: #68766b; text-decoration: line-through; background: #f1eee5 }
+progress { transition: all .4s }
+.allset { margin: 10px 0 0; text-align: center; font-weight: 700; color: #b68b4c; animation: drop .4s ease }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important }
+}
+
 @media (max-width: 480px) {
   main { padding: 12px }
   nav button { font-size: 13px; padding: 8px }
@@ -67,7 +100,7 @@ progress { width: 100%; accent-color: #245442 }
   .timeedit { font-size: 16px }
 }
 @media print {
-  nav, .options, .editbar, .banner, button { display: none }
+  #snow, nav, .options, .editbar, .banner, button { display: none }
   section[hidden] { display: block }
   details { break-inside: avoid }
 }

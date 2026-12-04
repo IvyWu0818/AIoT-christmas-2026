@@ -22,9 +22,9 @@ function download(name, text, type) {
 }
 
 // ---------- 今天（以日本時間計算；網址加 ?today=2026-12-17 可測試） ----------
+const todayOverride = (q => q && /^\d{4}-\d{2}-\d{2}$/.test(q) ? q : null)(new URLSearchParams(location.search).get('today'));
 function tokyoToday() {
-  const q = new URLSearchParams(location.search).get('today');
-  if (q && /^\d{4}-\d{2}-\d{2}$/.test(q)) return q;
+  if (todayOverride) return todayOverride;
   return new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Tokyo', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
 }
 const today = tokyoToday();
@@ -32,7 +32,18 @@ const todayIdx = T.days.findIndex(d => d.date === today);
 function showCountdown() {
   const first = T.days[0].date, last = T.days[N - 1].date, el = $('countdown');
   if (todayIdx >= 0) el.textContent = `旅程第 ${todayIdx + 1} 天 · 今天 ${T.days[todayIdx].md}`;
-  else if (today < first) el.textContent = `距離出發還有 ${Math.round((Date.parse(first) - Date.parse(today)) / 864e5)} 天`;
+  else if (today < first) {
+    if (todayOverride) { el.textContent = `距離出發還有 ${Math.round((Date.parse(first) - Date.parse(today)) / 864e5)} 天`; return }
+    // 倒數到 12/13 00:00（日本時間），每秒更新
+    const target = Date.parse(first + 'T00:00:00+09:00'), pad = n => String(n).padStart(2, '0');
+    const tick = () => {
+      const s = Math.max(0, Math.floor((target - Date.now()) / 1000));
+      if (s === 0) { clearInterval(timer); location.reload(); return }
+      el.textContent = `距離出發還有 ${Math.floor(s / 86400)} 天 ${pad(Math.floor(s / 3600) % 24)}:${pad(Math.floor(s / 60) % 60)}:${pad(s % 60)}`;
+    };
+    const timer = setInterval(tick, 1000);
+    tick();
+  }
   else if (today > last) el.textContent = '旅程已結束 ✦';
 }
 
@@ -309,9 +320,18 @@ function checklist() {
   $('count').textContent = `${n} / ${T.tasks.length} 已完成`;
   $('progress').max = T.tasks.length;
   $('progress').value = n;
-  $('tasks').innerHTML = T.tasks.map(t => `<label><input type="checkbox" data-task="${t.id}" ${done.has(t.id) ? 'checked' : ''}> ${esc(t.text)}</label>`).join('');
+  $('tasks').innerHTML = T.tasks.map(t => `<label><input type="checkbox" data-task="${t.id}" ${done.has(t.id) ? 'checked' : ''}> ${esc(t.text)}</label>`).join('')
+    + (n === T.tasks.length ? '<p class="allset">🎄 全部準備完成，出發吧！</p>' : '');
 }
-$('tasks').onchange = e => { const id = e.target.dataset.task; e.target.checked ? done.add(id) : done.delete(id); saveTasks(); checklist() };
+$('tasks').onchange = e => {
+  const id = e.target.dataset.task, box = e.target.getBoundingClientRect();
+  e.target.checked ? done.add(id) : done.delete(id);
+  saveTasks(); checklist();
+  if (!e.target.checked) return;
+  FX.burst(box.left + box.width / 2, box.top + box.height / 2, 14, 'star');
+  if (T.tasks.every(t => done.has(t.id))) FX.celebrate();
+};
+$('snowtoggle').onclick = () => FX.toggle();
 $('reset').onclick = () => { done.clear(); saveTasks(); checklist() };
 
 // ---------- 啟動 ----------

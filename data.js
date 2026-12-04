@@ -6,7 +6,7 @@ const TRIP = {
   hotels: [
     { dates: '12/13–12/16', name: '神戶波特匹亞飯店', map: 'Kobe Portopia Hotel' },
     { dates: '12/16–12/18', name: 'THE 皇家花園 CANVAS 京都二條', map: 'The Royal Park Canvas Kyoto Nijo' },
-    { dates: '12/18–12/21', name: 'WELLSTAY 新世界 和居', map: 'WELLSTAY Shinsekai Wakyo Osaka' },
+    { dates: '12/18–12/21', name: 'WELLO HOTEL SHINSEKAI', map: 'WELLO HOTEL SHINSEKAI Osaka' },
   ],
 
   // hotel：當晚住宿（hotels 的索引），null 表示當天回台灣

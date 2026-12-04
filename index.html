@@ -12,15 +12,17 @@
 <meta name="apple-mobile-web-app-title" content="關西聖誕">
 <link rel="stylesheet" href="style.css">
 <script src="data.js" defer></script>
+<script src="fx.js" defer></script>
 <script src="app.js" defer></script>
 </head>
 <body>
 <header>
-  <small>✦ KANSAI WINTER JOURNAL ✦</small>
+  <small><span class="twinkle">✦</span> KANSAI WINTER JOURNAL <span class="twinkle">✦</span></small>
   <h1>關西聖誕旅行</h1>
   <p>2026.12.13 — 12.21</p>
   <p>神戶・京都・奈良・大阪</p>
   <p>❄ WINTER TRIP ❄</p>
+  <p class="hinttap">點一下這裡撒點雪 ❄</p>
   <span id="countdown" class="countdown" role="status"></span>
 </header>
 
@@ -29,6 +31,7 @@
   <button data-tab="events">聖誕活動</button>
   <button data-tab="transport">住宿交通</button>
   <button data-tab="check">準備清單</button>
+  <button id="snowtoggle" class="icon" aria-label="下雪特效" aria-pressed="true">❄</button>
 </nav>
 
 <main>
