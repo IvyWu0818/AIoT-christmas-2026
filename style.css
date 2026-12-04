@@ -1,6 +1,6 @@
 * { box-sizing: border-box }
 body { margin: 0; background: #f7f3e9; color: #263e35; font: 16px/1.65 system-ui, sans-serif }
-header { position: relative; background: radial-gradient(ellipse at 50% 0%, #245442 0%, #173e33 70%); cursor: pointer; user-select: none; color: #fff8e7; text-align: center; padding: 44px 16px 30px }
+header { position: relative; overflow: hidden; background: radial-gradient(ellipse at 50% 0%, #245442 0%, #173e33 70%); cursor: pointer; user-select: none; color: #fff8e7; text-align: center; padding: 76px 16px 92px }
 header small { letter-spacing: 4px; color: #e7c78e }
 header p { margin: 8px }
 h1 { font-size: clamp(30px, 6vw, 54px); margin: 8px 0 }
@@ -57,6 +57,50 @@ progress { width: 100%; accent-color: #245442 }
 .nameedit { display: block; width: 100%; font: inherit; padding: 7px; border: 1px solid #b9c9bb; border-radius: 6px; margin-top: 5px }
 .add { margin-top: 8px; width: 100%; border-style: dashed }
 .remove { color: #a33; padding: 5px }
+
+/* ---------- 標題區裝飾 ---------- */
+header > :not(.orn):not(.tree):not(.scarf):not(.lightstring) { position: relative; z-index: 1 }
+.lightstring { position: absolute; top: 0; left: 0; width: 100%; height: 42px; pointer-events: none }
+.bulb { animation: glow 1.8s ease-in-out infinite alternate; animation-delay: var(--d) }
+@keyframes glow { from { opacity: .45 } to { opacity: 1; filter: drop-shadow(0 0 4px currentColor) } }
+
+.orn { position: absolute; top: 0; z-index: 2; display: flex; flex-direction: column; align-items: center; background: none; border: 0; padding: 0;
+  transform: translateX(-50%); transform-origin: 50% 0; animation: sway var(--dur) ease-in-out var(--delay) infinite alternate; cursor: pointer }
+.orn .str { display: block; width: 1px; height: var(--len); background: #e7c78eaa }
+.orn svg { display: block; filter: drop-shadow(0 3px 3px #0004) }
+.orn:active { background: none }
+@keyframes sway { from { transform: translateX(-50%) rotate(-6deg) } to { transform: translateX(-50%) rotate(6deg) } }
+.orn.hit { animation: swinghard 1.4s ease-out }
+@keyframes swinghard {
+  0% { transform: translateX(-50%) rotate(0) } 15% { transform: translateX(-50%) rotate(28deg) } 35% { transform: translateX(-50%) rotate(-20deg) }
+  55% { transform: translateX(-50%) rotate(12deg) } 75% { transform: translateX(-50%) rotate(-6deg) } 100% { transform: translateX(-50%) rotate(0) } }
+
+.tree { position: absolute; bottom: 62px; z-index: 2; width: clamp(64px, 13vw, 128px); padding: 0; border: 0; background: none; cursor: pointer; transform-origin: 50% 100% }
+.tree.left { left: 2.5% } .tree.right { right: 2.5% }
+.tree svg { display: block; width: 100%; height: auto; filter: drop-shadow(0 4px 6px #0005) }
+.tree .tl { animation: glow 1.4s ease-in-out infinite alternate; animation-delay: var(--d) }
+.tree .topstar { transform-origin: 50px 13px; animation: twinkle 2.4s ease-in-out infinite }
+.tree.jiggle { animation: jiggle .6s ease }
+@keyframes jiggle { 25% { transform: rotate(-4deg) scale(1.04) } 50% { transform: rotate(3deg) } 75% { transform: rotate(-2deg) } }
+.tree:active, .orn:active { transform: none }
+
+.scarf { --scarf: #8e2430; --motif: #e7c78e; position: absolute; left: 0; right: 0; bottom: 32px; height: 34px; z-index: 1;
+  box-shadow: 0 3px 6px #0004, inset 0 -3px 0 #0002 }
+.scarf .pattern { display: block; width: 100%; height: 34px }
+.scarfname { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); background: var(--scarf); color: var(--motif);
+  font-size: 12px; font-weight: 700; letter-spacing: 3px; padding: 0 10px; border: 1px solid var(--motif); border-radius: 4px; line-height: 20px }
+.knot { position: absolute; right: 22%; top: -3px; width: 22px; height: 40px; border-radius: 8px; background: var(--scarf);
+  box-shadow: inset 0 0 0 1.5px var(--motif), 0 2px 4px #0005 }
+.tail { position: absolute; top: 30px; width: 20px; height: 34px; background: var(--scarf); transform-origin: 50% 0;
+  border-bottom: 6px solid transparent; border-image: repeating-linear-gradient(90deg, var(--motif) 0 2px, transparent 2px 4px) 0 0 6 0;
+  box-shadow: inset 0 0 0 1px #e7c78e55; animation: flutter 3s ease-in-out infinite alternate }
+.tail.a { left: -4px; transform: rotate(14deg) } .tail.b { left: 6px; transform: rotate(-10deg); height: 28px; animation-delay: -1.5s }
+@keyframes flutter { from { rotate: -4deg } to { rotate: 5deg } }
+@media (max-width: 600px) {
+  .orn.wide { display: none }
+  .scarfname { font-size: 10px; letter-spacing: 2px }
+  .knot { right: 30% }
+}
 
 /* ---------- 特效與互動 ---------- */
 #snow { position: fixed; inset: 0; width: 100vw; height: 100vh; pointer-events: none; z-index: 50 }
