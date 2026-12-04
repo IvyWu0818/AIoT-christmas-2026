@@ -99,23 +99,38 @@
   }
   tree('left'); tree('right');
 
-  // ---------- 政大麥穗領巾 ----------
-  const scarf = document.createElement('div');
-  scarf.className = 'scarf';
-  scarf.setAttribute('aria-hidden', 'true');
-  // 麥穗花紋：一根麥稈，兩側成對的麥粒，加幾根麥芒
-  const wheat = (x, flip) => `<g transform="translate(${x},17) rotate(${flip ? 180 : 0}) scale(.9)">
-      <path d="M-16 0 H14" stroke="var(--motif)" stroke-width="1.3"/>
-      ${[-10, -4, 2, 8].map(px => `<ellipse cx="${px}" cy="-3.2" rx="3.4" ry="1.7" transform="rotate(-28 ${px} -3.2)" fill="var(--motif)"/><ellipse cx="${px}" cy="3.2" rx="3.4" ry="1.7" transform="rotate(28 ${px} 3.2)" fill="var(--motif)"/>`).join('')}
-      <ellipse cx="13.5" cy="0" rx="3.2" ry="1.6" fill="var(--motif)"/>
-      <path d="M15 -1 l6 -4 M15 1 l6 4 M16 0 h6" stroke="var(--motif)" stroke-width=".8"/>
+  // ---------- 政大麥穗版畢業領巾（黑底、白色 V 條紋、尖端藍色圓徽） ----------
+  // 小麥穗：從 (0,0) 往上長，兩側成對麥粒
+  const sprig = (x, y, rot) => `<g transform="translate(${x},${y}) rotate(${rot})">
+      <path d="M0 0 V-11" stroke="#e9eef9" stroke-width=".7"/>
+      ${[-2.5, -5, -7.5, -10].map(py => `<ellipse cx="-1.3" cy="${py}" rx=".9" ry="1.7" transform="rotate(-25 -1.3 ${py})" fill="#e9eef9"/><ellipse cx="1.3" cy="${py}" rx=".9" ry="1.7" transform="rotate(25 1.3 ${py})" fill="#e9eef9"/>`).join('')}
     </g>`;
-  scarf.innerHTML = `<svg class="pattern"><defs><pattern id="wheat" width="72" height="34" patternUnits="userSpaceOnUse">${wheat(18, false)}${wheat(54, true)}</pattern></defs>
-      <rect width="100%" height="34" fill="var(--scarf)"/><rect width="100%" height="34" fill="url(#wheat)"/>
-      <rect y="2.5" width="100%" height="1.6" fill="var(--motif)" opacity=".8"/><rect y="29.9" width="100%" height="1.6" fill="var(--motif)" opacity=".8"/></svg>
-    <span class="scarfname">政大 NCCU</span>
-    <div class="knot"><i class="tail a"></i><i class="tail b"></i></div>`;
-  header.append(scarf);
+  const stole = document.createElement('button');
+  stole.className = 'stole';
+  stole.setAttribute('aria-label', '政大麥穗版畢業領巾（點一下）');
+  stole.innerHTML = `<svg viewBox="0 0 200 150" aria-hidden="true">
+      <defs><clipPath id="stoleclip"><path d="M2 16 L48 2 Q100 50 152 2 L198 16 L106 140 Q100 147 94 140 Z"/></clipPath></defs>
+      <path d="M2 16 L48 2 Q100 50 152 2 L198 16 L106 140 Q100 147 94 140 Z" fill="#161616"/>
+      <g clip-path="url(#stoleclip)" stroke="#f4f4f2" stroke-width="17" stroke-linecap="butt">
+        <path d="M30 0 L104 112"/><path d="M170 0 L96 112"/>
+      </g>
+      <path d="M90 74 L110 74 L100 90 Z" fill="#f4f4f2"/>
+      <path d="M2 16 L48 2 Q100 50 152 2 L198 16 L106 140 Q100 147 94 140 Z" fill="none" stroke="#ffffff40" stroke-width="1.5"/>
+      <g class="seal" transform="translate(100,116)">
+        <circle r="19" fill="#1f3f8f" stroke="#f4f4f2" stroke-width="1.6"/>
+        <circle r="14.5" fill="none" stroke="#e9eef9" stroke-width=".6" stroke-dasharray="1.2 1.2"/>
+        <text y="-2" text-anchor="middle" font-size="7.5" font-weight="800" fill="#fff" font-family="system-ui,sans-serif" letter-spacing=".4">NCCU</text>
+        <text y="5.5" text-anchor="middle" font-size="4.2" fill="#e9eef9" font-family="system-ui,sans-serif" letter-spacing=".3">政大</text>
+        <text y="11.5" text-anchor="middle" font-size="3.6" fill="#e9eef9" font-family="system-ui,sans-serif" letter-spacing=".3">1927</text>
+        ${sprig(-9, 13, -50)}${sprig(9, 13, 50)}
+      </g>
+    </svg>`;
+  stole.addEventListener('click', () => {
+    stole.classList.remove('hit'); void stole.offsetWidth; stole.classList.add('hit');
+    burst(stole.querySelector('.seal'), 26, 'star');
+  });
+  stole.addEventListener('animationend', e => { if (e.animationName === 'stoleswing') stole.classList.remove('hit') });
+  header.append(stole);
 
   drawLights();
   let rt;
