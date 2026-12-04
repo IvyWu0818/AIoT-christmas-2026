@@ -1,40 +1,103 @@
-<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>關西聖誕旅行 2026</title><style>
-*{box-sizing:border-box}body{margin:0;background:#f7f3e9;color:#263e35;font:16px/1.65 system-ui,sans-serif}header{background:#173e33;color:#fff8e7;text-align:center;padding:44px 16px 30px}header small{letter-spacing:4px;color:#e7c78e}h1{font-size:clamp(30px,6vw,54px);margin:8px 0}header p{margin:8px}nav{position:sticky;top:0;background:#eae5d8;display:flex;justify-content:center;gap:6px;padding:10px;z-index:2;flex-wrap:wrap}button,select{font:inherit;border:1px solid #c8d1c5;border-radius:8px;padding:9px 12px;background:white;color:#173e33;cursor:pointer}button.active{background:#173e33;color:white}main{max-width:880px;margin:auto;padding:18px}section[hidden]{display:none}article,details,.panel{background:white;border:1px solid #e0dbce;border-radius:14px;margin:12px 0;padding:16px}summary{cursor:pointer;font-weight:700;list-style:none;display:flex;align-items:center;gap:14px}summary:after{content:'＋';margin-left:auto}details[open] summary:after{content:'−'}.date{background:#e5eee5;border-radius:8px;padding:7px 12px;text-align:center;min-width:66px}.date b{font-size:24px;display:block}.muted{color:#68766b;font-size:13px}.slot{border-top:1px solid #eee9df;padding:9px 0}.hotel{background:#f1eee5;padding:8px;border-radius:8px;font-size:14px}.note{background:#f1e7d2;border-left:4px solid #b68b4c;padding:12px;font-size:14px}a{color:#24634b}label{display:block;margin:12px 0}input[type=checkbox]{accent-color:#245442;width:18px;height:18px;vertical-align:middle}progress{width:100%;accent-color:#245442}footer{text-align:center;padding:25px;color:#68766b}h2{font-size:23px}h3{margin:0 0 6px} .options{display:flex;flex-wrap:wrap;gap:12px}.options label{flex:1;min-width:220px}.options select{width:100%}@media(max-width:480px){main{padding:12px}nav button{font-size:13px;padding:8px}article,details{padding:12px}}@media print{nav,.options,button{display:none}section[hidden]{display:block}details{break-inside:avoid}}
-.slot{display:flex;align-items:center;gap:10px;min-height:48px}.grip{touch-action:none;cursor:grab;user-select:none;color:#58745f;font-size:22px;padding:8px;flex:none}.slottext{flex:1}.dropzone{min-height:35px;padding-bottom:8px}.dragging{opacity:.35}.target{outline:2px dashed #b68b4c;outline-offset:2px}.ghost{position:fixed;z-index:100;pointer-events:none;background:#173e33;color:white;padding:10px;border-radius:8px;max-width:80vw;box-shadow:0 5px 20px #0003}.move{font-size:12px;padding:5px}.editbar{display:flex;gap:8px;flex-wrap:wrap}.editbar button{font-size:14px}.slottext{min-width:0;overflow-wrap:anywhere}.timeedit{font:inherit;font-size:14px;width:100%;max-width:130px;padding:6px;border:1px solid #b9c9bb;border-radius:6px;color:#173e33;background:#f7faf6}.slotlabel{display:block;margin-top:4px}@media(max-width:480px){.slot{gap:5px}.grip{padding:4px}.timeedit{font-size:16px}} .primary{background:#173e33;color:white}.nameedit{display:block;width:100%;font:inherit;padding:7px;border:1px solid #b9c9bb;border-radius:6px;margin-top:5px}.viewtime{display:block;color:#58745f;font-size:14px;font-weight:600}.add{margin-top:8px;width:100%;border-style:dashed}.remove{color:#a33;padding:5px}.editbar{position:sticky;top:65px;z-index:1;background:#f7f3e9;padding:8px 0}button[hidden]{display:none} </style></head><body><header><small>✦ KANSAI WINTER JOURNAL ✦</small><h1>關西聖誕旅行</h1><p>2026.12.13 — 12.21</p><p>神戶・京都・奈良・大阪</p><p>❄ WINTER TRIP ❄</p></header><nav id="nav"><button data-tab="plan" class="active">每日行程</button><button data-tab="events">聖誕活動</button><button data-tab="transport">住宿交通</button><button data-tab="check">準備清單</button></nav><main><p class="note">行程時間為暫估；2026 年市集、煙火、天燈與研討會議程尚未重新核實。請以官方最新公告為準。</p><section id="plan"><h2>九日行程</h2><div class="panel options"><label>12/19 夜間方案<select id="night"><option value="lantern">大阪天燈（待確認）</option><option value="fireworks">神戶煙火（待確認）</option><option value="market">悠閒逛街</option></select></label><label>大阪白天景點<select id="city"><option>海遊館</option><option>大阪城</option></select></label></div><p class="muted" id="hint">瀏覽模式：按「編輯行程」即可調整。</p><div class="editbar"><button id="edit" class="primary">編輯行程</button><button id="commit" class="primary" hidden>儲存變更</button><button id="cancel" hidden>取消</button><button id="expand">展開全部</button><button id="restore" hidden>恢復原始行程</button><button id="export">匯出目前行程</button></div><p id="status" role="status" class="muted"></p><div id="days"></div></section><section id="events" hidden><h2>冬季活動候選清單</h2><div id="eventlist"></div></section><section id="transport" hidden><h2>住宿與交通</h2><div id="hotels"></div><div id="routes"></div></section><section id="check" hidden><h2>行前準備</h2><div class="panel"><span id="count"></span><progress id="progress"></progress><div id="tasks"></div><button id="reset">重設清單</button></div><p class="muted">進度儲存在目前瀏覽器（若允許本機儲存），不會跨裝置同步。</p></section></main><footer>WINTER IN KANSAI · 2026<br>離線可閱讀；外部地圖需連線。</footer><script>
-const days=[["13", "日", "神戶・抵達日本", ["旅伴：姬路城、城下町", "另一位旅伴：抵達關西機場，前往神戶", "晚上：飯店會合"]], ["14", "一", "IEEE AIoT 第一天", ["上午｜兩人參加 IEEE AIoT", "下午｜兩人參加 IEEE AIoT", "晚上｜兩人參加 Reception（時間待定）", "活動後｜飯店附近散步（選配）"]], ["15", "二", "IEEE AIoT 第二天", ["上午｜兩人參加 IEEE AIoT", "下午｜兩人參加 IEEE AIoT", "晚上｜兩人參加 Banquet（時間待定）", "活動後｜神戶夜間散步（選配，視時間及交通）"]], ["16", "三", "神戶 → 京都", ["07:30｜退房、寄放行李", "上午｜兩人參加 IEEE AIoT 第三天", "14:00｜預計前往京都，依議程調整", "16:00｜飯店入住", "17:00｜AEON MALL KYOTO 聖誕市集（待確認）", "18:30｜京都車站聖誕樹、大階梯、京都塔", "20:00｜河原町、先斗町晚餐"]], ["17", "四", "貴船・下鴨・鴨川", ["07:45｜飯店出發", "08:30｜出町柳站搭叡山電車", "09:30｜貴船神社本宮、水占卜", "10:30｜結社、奧宮", "11:30｜午餐", "12:30｜返回出町柳", "13:30｜下鴨神社、河合神社、糺之森", "15:30｜鴨川三角洲、豆大福", "17:00｜平安女學院燈飾（選配）", "18:30｜河原町、祇園、GOOD NATURE STATION"]], ["18", "五", "金閣・銀閣 → 大阪", ["08:00｜退房、寄放行李", "09:00｜金閣寺", "10:15｜巴士前往銀閣寺", "11:15｜銀閣寺、參道午餐", "13:30｜哲學之道、咖啡廳", "15:30｜回飯店取行李", "16:00｜阪急電車前往大阪", "18:30｜天王寺聖誕市集（待確認）", "20:30｜新世界、通天閣、串炸"]], ["19", "六", "奈良・限定夜間活動", []], ["20", "日", "大阪城市探索", []], ["21", "一", "最後採買・回台灣", ["09:00｜退房、寄放行李", "09:30｜黑門市場、難波採買", "11:00｜拉麵午餐（視航班時間）", "待定｜取行李、南海電鐵前往關西機場"]]],events=[["京都 AEON MALL 聖誕市集", "12/16", "AEON Mall KYOTO"], ["京都車站聖誕燈飾", "12/16", "Kyoto Station"], ["平安女學院燈飾", "12/17", "Heian Jogakuin Kyoto"], ["GOOD NATURE STATION", "12/17", "GOOD NATURE STATION Kyoto"], ["天王寺 Tenshiba 聖誕市集", "12/18", "Tenshiba Osaka"], ["大阪天燈活動（候選 19:00）", "12/19", "Naniwanomiyaato Park"], ["神戶煙火與無人機（候選 17:30）", "12/19", "Meriken Park Kobe"], ["阪急梅田聖誕市集", "12/20", "Hankyu Umeda"], ["梅田藍天大廈聖誕市集", "12/20", "Umeda Sky Building"], ["中之島光雕與市集", "12/20", "Osaka Central Public Hall"], ["御堂筋燈飾", "12/20", "Midosuji Osaka"]];
-const hotels=[['12/13–12/16','神戶波特匹亞飯店','Kobe Portopia Hotel'],['12/16–12/18','THE 皇家花園 CANVAS 京都二條','The Royal Park Canvas Kyoto Nijo'],['12/18–12/21','Velo Hotel 大阪新世界','Velo Hotel Osaka Shinsekai']];
-const routes=[['關西機場 → 神戶','依航班時間選擇機場巴士或鐵路'],['神戶 → 京都','Port Liner 至三宮，轉 JR 新快速至京都站，再轉 JR 嵯峨野線至二條站'],['京都 → 貴船','二條站搭地鐵東西線至三條京阪，轉京阪電車至出町柳 → 叡山電車貴船口 → 巴士'],['金閣寺 → 銀閣寺','市巴士 204 號方向與班次出發前確認'],['京都 → 大阪','二條站搭地鐵東西線至烏丸御池，轉烏丸線至四條／阪急烏丸，再經淡路至惠美須町（確認直通班次）'],['大阪 → 奈良','近鐵大阪難波 → 近鐵奈良'],['大阪 → 關西機場','新今宮 → 南海電鐵 → 關西機場']];
-const tasks=['確認航班與機場交通','確認 IEEE AIoT 議程、Reception、Banquet','確認飯店訂房及寄放行李','確認京都聖誕活動','確認貴船天氣及交通','確認大阪天燈／神戶煙火','確認海遊館門票（如適用）','準備護照、保暖衣物、相機及充電器','確認回程交通及拉麵店營業時間'];
-const $=id=>document.getElementById(id);const load=(k,d)=>{try{return JSON.parse(localStorage.getItem('kansai26-'+k))??d}catch{return d}};const save=(k,v)=>{try{localStorage.setItem('kansai26-'+k,JSON.stringify(v))}catch{}};
-const map=q=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q+' Japan');const link=q=>`<a href="${map(q)}" target="_blank" rel="noopener">Google Maps ↗</a>`;
-$('night').value=load('night','lantern');$('city').value=load('city','海遊館');
-let done=new Set(load('tasks',[])),opened=new Set([3]);
-const nara=['08:00｜出發','09:00｜奈良公園、東大寺','11:30｜午餐','12:30｜春日大社','14:00｜浮見堂、奈良町','16:30｜返回大阪'];
-let custom=load("custom-v3",{});let current=[];let editing=false,draft=null;const mode=()=>$("night").value+"/"+$("city").value;
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-function parts(s){let i=s.indexOf("｜");return i<0?["待定",s]:[s.slice(0,i),s.slice(i+1)]}
-function render(){current=[];let night=$('night').value,city=$('city').value;let morning=['08:30｜出發','09:30｜'+city,'12:00｜午餐'];let evening=['14:30｜阪急梅田聖誕市集','15:30｜Grand Green Osaka','16:30｜空中庭園（選配）','17:30｜梅田藍天大廈聖誕市集','19:00｜中之島光雕、光之市集','20:00｜御堂筋燈飾、晚餐'];$('days').innerHTML=days.map((d,i)=>{let title=d[2],slots=d[3];if(i===6){if(night==='fireworks'){title='大阪・神戶煙火之夜';slots=[...morning,'14:00｜前往神戶','17:30｜無人機、煙火（待確認）','19:00｜市集、返回大阪']}else slots=[...nara,night==='lantern'?'18:00｜難波宮跡公園天燈（待確認）':'18:00｜道頓堀、心齋橋','20:00｜晚餐']}if(i===7){if(night==='fireworks'){title='奈良・大阪聖誕夜';slots=[...nara,'18:00｜梅田聖誕市集','19:30｜中之島、御堂筋']}else slots=[...morning,'13:30｜中崎町咖啡廳（選配）',...evening]}slots=(editing?draft?.[i]:custom[mode()]?.[i])??slots;current[i]=[...slots];let h=i<3?0:i<5?1:i<8?2:-1;return `<details data-i="${i}" ${opened.has(i)?'open':''}><summary><span class="date">DEC<b>${d[0]}</b>週${d[1]}</span><span><small class="muted">DAY ${i+1}</small><br>${title}</span></summary><div style="margin-top:14px"><div class="dropzone" data-day="${i}">${slots.map((s,j)=>`<div class="slot" data-index="${j}">${editing?`<span class="grip" aria-label="拖曳景點">⋮⋮</span><span class="slottext"><input class="timeedit" aria-label="行程時間" value="${esc(parts(s)[0])}" placeholder="09:00 或待定"><input class="nameedit" aria-label="行程名稱" value="${esc(parts(s)[1])}" placeholder="輸入行程名稱"></span><select class="move" aria-label="移動景點"><option value="">移動</option><option value="up">上移</option><option value="down">下移</option>${days.map((d,k)=>k===i?'':`<option value="${k}">12/${d[0]}</option>`).join('')}</select><button class="remove" aria-label="刪除行程">×</button>`:`<span class="slottext"><span class="viewtime">${esc(parts(s)[0])}</span><span>${esc(parts(s)[1])}</span></span>`}</div>`).join('')}</div>${editing?`<button class="add" data-day="${i}">＋ 新增行程</button>`:''}${h>=0?`<p class="hotel">住宿｜${hotels[h][1]}</p>`:''}</div></details>`}).join('');document.querySelectorAll('details').forEach(d=>d.addEventListener('toggle',()=>{d.open?opened.add(+d.dataset.i):opened.delete(+d.dataset.i)}))}
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>關西聖誕旅行 2026</title>
+<meta name="theme-color" content="#173e33">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="關西聖誕">
+<link rel="stylesheet" href="style.css">
+<script src="data.js" defer></script>
+<script src="fx.js" defer></script>
+<script src="app.js" defer></script>
+</head>
+<body>
+<header>
+  <small><span class="twinkle">✦</span> KANSAI WINTER JOURNAL <span class="twinkle">✦</span></small>
+  <h1>關西聖誕旅行</h1>
+  <p>2026.12.13 — 12.21</p>
+  <p>神戶・京都・奈良・大阪</p>
+  <p>❄ WINTER TRIP ❄</p>
+  <p class="hinttap">點一下這裡撒點雪 ❄</p>
+  <span id="countdown" class="countdown" role="status"></span>
+</header>
 
-function persist(){draft=current.map(a=>[...a]);render()}
-function moveItem(a,b,c,d){if(a===c&&b===d)return;let item=current[a].splice(b,1)[0];if(a===c&&d>b)d--;current[c].splice(Math.max(0,d),0,item);opened.add(c);persist()}
-$('days').addEventListener('input',e=>{if(!editing||!e.target.matches('.timeedit,.nameedit'))return;let row=e.target.closest('.slot'),a=+row.closest('.dropzone').dataset.day,b=+row.dataset.index;current[a][b]=row.querySelector('.timeedit').value.replaceAll('｜',' / ')+'｜'+row.querySelector('.nameedit').value;draft=current.map(x=>[...x])});
-$('days').addEventListener('click',e=>{if(!editing)return;if(e.target.matches('.add')){let a=+e.target.dataset.day;current[a].push('待定｜');opened.add(a);persist();document.querySelector(`[data-day="${a}"].dropzone .slot:last-child .nameedit`)?.focus()}if(e.target.matches('.remove')){let row=e.target.closest('.slot'),a=+row.closest('.dropzone').dataset.day;current[a].splice(+row.dataset.index,1);persist()}});
-$('days').addEventListener('change',e=>{if(!editing||!e.target.matches('.move'))return;let row=e.target.closest('.slot'),a=+row.closest('.dropzone').dataset.day,b=+row.dataset.index,v=e.target.value;if(v==='up'&&b>0)moveItem(a,b,a,b-1);else if(v==='down'&&b<current[a].length-1)moveItem(a,b,a,b+2);else if(v!==''&&v!=='up'&&v!=='down')moveItem(a,b,+v,current[+v].length);else e.target.value=''});
-function controls(){for(let id of ['commit','cancel','restore'])$(id).hidden=!editing;$('edit').hidden=editing;$('night').disabled=$('city').disabled=$('export').disabled=editing;$('hint').textContent=editing?'編輯模式：拖拉、修改時間與名稱、新增或刪除行程。完成後按儲存變更。':'瀏覽模式：按「編輯行程」即可調整。'}
-$('edit').onclick=()=>{draft=current.map(a=>[...a]);editing=true;opened=new Set(days.map((_,i)=>i));controls();render();$('status').textContent='尚未儲存的修改不會影響原行程。'};
-$('cancel').onclick=()=>{editing=false;draft=null;controls();render();$('status').textContent='已取消本次修改。'};
-$('commit').onclick=()=>{if(current.some(a=>a.some(s=>!parts(s)[1].trim()))){$('status').textContent='請填寫所有行程名稱，或刪除空白行程。';return}custom[mode()]=current.map(a=>a.map(s=>(parts(s)[0].trim()||'待定')+'｜'+parts(s)[1].trim()));let ok=true;try{localStorage.setItem('kansai26-custom-v3',JSON.stringify(custom))}catch{ok=false}editing=false;draft=null;controls();render();$('status').textContent=ok?'已儲存變更（此瀏覽器）。':'已更新本頁，但瀏覽器不允許永久儲存；請匯出行程。'};
-window.addEventListener('beforeunload',e=>{if(editing){e.preventDefault();e.returnValue=''}});
-let drag=null;
-$('days').addEventListener('pointerdown',e=>{let grip=e.target.closest('.grip');if(!editing||!grip||e.button!==0)return;e.preventDefault();let row=grip.closest('.slot'),zone=row.closest('.dropzone');let ghost=document.createElement('div');ghost.className='ghost';ghost.textContent=row.querySelector('.timeedit').value+'｜'+row.querySelector('.nameedit').value;document.body.append(ghost);row.classList.add('dragging');drag={a:+zone.dataset.day,b:+row.dataset.index,row,ghost,id:e.pointerId};grip.setPointerCapture(e.pointerId);updateDrag(e)});
-function updateDrag(e){if(!drag||e.pointerId!==drag.id)return;drag.ghost.style.left=Math.min(e.clientX+12,innerWidth-160)+'px';drag.ghost.style.top=(e.clientY+12)+'px';document.querySelectorAll('.target').forEach(x=>x.classList.remove('target'));let el=document.elementFromPoint(e.clientX,e.clientY),zone=el?.closest('.dropzone'),row=el?.closest('.slot');drag.dest=null;if(zone){let c=+zone.dataset.day,d=row?+row.dataset.index+(e.clientY>row.getBoundingClientRect().top+row.offsetHeight/2?1:0):current[c].length;drag.dest=[c,d];(row||zone).classList.add('target')}if(e.clientY>innerHeight-85)window.scrollBy(0,18);if(e.clientY<85)window.scrollBy(0,-18)}
-document.addEventListener('pointermove',updateDrag);function finish(e){if(!drag||e.pointerId!==drag.id)return;let x=drag;drag=null;x.ghost.remove();x.row.classList.remove('dragging');document.querySelectorAll('.target').forEach(y=>y.classList.remove('target'));if(e.type==='pointerup'&&x.dest)moveItem(x.a,x.b,...x.dest)}document.addEventListener('pointerup',finish);document.addEventListener('pointercancel',finish);
-$('restore').onclick=()=>{if(confirm('恢復目前方案的原始行程？')){draft=null;render();draft=current.map(a=>[...a])}};
-$('export').onclick=()=>{let text=days.map((d,i)=>'12/'+d[0]+'（'+d[1]+'）\n'+current[i].join('\n')).join('\n\n');let url=URL.createObjectURL(new Blob([text],{type:'text/plain;charset=utf-8'}));let a=document.createElement('a');a.href=url;a.download='Kansai_itinerary.txt';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};
-$('night').onchange=()=>{save('night',$('night').value);render()};$('city').onchange=()=>{save('city',$('city').value);render()};$('expand').onclick=()=>{let all=opened.size===9;document.querySelectorAll('details').forEach(d=>d.open=!all);opened=new Set(all?[]:days.map((_,i)=>i));$('expand').textContent=all?'展開全部':'收合全部'};
-$('nav').onclick=e=>{let t=e.target.dataset.tab;if(!t)return;document.querySelectorAll('main section').forEach(s=>s.hidden=s.id!==t);document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.tab===t))};
-$('eventlist').innerHTML=events.map(e=>`<article><small class="muted">${e[1]} 建議造訪 · 待確認</small><h3>${e[0]}</h3>${link(e[2])}</article>`).join('');
-$('hotels').innerHTML=hotels.map(h=>`<article><small>${h[0]}</small><h3>${h[1]}</h3>${link(h[2])}</article>`).join('');$('routes').innerHTML=routes.map(r=>`<article><h3>${r[0]}</h3>${r[1]}</article>`).join('');
-function checklist(){$('count').textContent=done.size+' / '+tasks.length+' 已完成';$('progress').max=tasks.length;$('progress').value=done.size;$('tasks').innerHTML=tasks.map((t,i)=>`<label><input type="checkbox" data-task="${i}" ${done.has(i)?'checked':''}> ${t}</label>`).join('')}
-$('tasks').onchange=e=>{let i=+e.target.dataset.task;e.target.checked?done.add(i):done.delete(i);save('tasks',[...done]);checklist()};$('reset').onclick=()=>{done.clear();save('tasks',[]);checklist()};render();checklist();
-</script></body></html>
+<nav id="nav">
+  <button data-tab="plan" class="active" aria-current="page">每日行程</button>
+  <button data-tab="events">聖誕活動</button>
+  <button data-tab="transport">住宿交通</button>
+  <button data-tab="check">準備清單</button>
+  <button id="snowtoggle" class="icon" aria-label="下雪特效" aria-pressed="true">❄</button>
+</nav>
+
+<main>
+  <p class="note">行程時間為暫估；2026 年市集、煙火、天燈與研討會議程尚未重新核實。請以官方最新公告為準。</p>
+
+  <section id="plan">
+    <h2>九日行程</h2>
+    <div class="panel options">
+      <label>12/19 夜間方案
+        <select id="night">
+          <option value="lantern">大阪天燈（待確認）</option>
+          <option value="fireworks">神戶煙火（待確認）</option>
+          <option value="market">悠閒逛街</option>
+        </select>
+      </label>
+      <label>大阪白天景點
+        <select id="city"><option>海遊館</option><option>大阪城</option></select>
+      </label>
+    </div>
+
+    <p class="note banner" id="updatebar" hidden>
+      <span>原始行程已更新，但你正在看的是之前存的自訂版本。</span>
+      <button id="usenew" class="primary">改看新版原始行程</button>
+      <button id="keepmine">保留我的版本</button>
+    </p>
+
+    <p class="muted" id="hint">瀏覽模式：按「編輯行程」即可調整。</p>
+    <div class="editbar">
+      <button id="edit" class="primary">編輯行程</button>
+      <button id="commit" class="primary" hidden>儲存變更</button>
+      <button id="cancel" hidden>取消</button>
+      <button id="expand">展開全部</button>
+      <button id="restore" hidden>恢復原始行程</button>
+      <button id="share">分享行程連結</button>
+      <button id="export">匯出文字</button>
+      <button id="backup">備份 JSON</button>
+      <button id="importbtn">匯入備份</button>
+      <input id="importfile" type="file" accept=".json,application/json" hidden>
+    </div>
+    <p id="status" role="status" class="muted"></p>
+    <div id="days"></div>
+  </section>
+
+  <section id="events" hidden>
+    <h2>冬季活動候選清單</h2>
+    <div id="eventlist"></div>
+  </section>
+
+  <section id="transport" hidden>
+    <h2>住宿與交通</h2>
+    <div id="hotels"></div>
+    <div id="routes"></div>
+  </section>
+
+  <section id="check" hidden>
+    <h2>行前準備</h2>
+    <div class="panel">
+      <span id="count"></span>
+      <progress id="progress"></progress>
+      <div id="tasks"></div>
+      <button id="reset">重設清單</button>
+    </div>
+    <p class="muted">進度儲存在目前瀏覽器（若允許本機儲存），不會跨裝置同步。</p>
+  </section>
+</main>
+
+<footer>WINTER IN KANSAI · 2026<br><span id="offline">加到主畫面後可離線閱讀；外部地圖需連線。</span></footer>
+</body>
+</html>
