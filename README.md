@@ -2,8 +2,8 @@
 2026/12/13–12/21 關西旅行行程網站。
 
 ## GitHub Pages
-1. 建立 `kansai-christmas-2026` repository。
-2. 將本資料夾內的 `index.html`、`.nojekyll`、`README.md` 上傳到 main 分支根目錄。
+1. 建立 `AIoT-christmas-2026` repository。
+2. 將本資料夾內的 `index.html`、`README.md` 上傳到 main 分支根目錄。
 3. Settings → Pages → Build and deployment → Deploy from a branch → main → / (root) → Save。
 4. 等待部署完成，使用 Pages 顯示的網址。
 
