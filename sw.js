@@ -1,6 +1,6 @@
 // 離線快取。修改任何檔案後請把 CACHE 的版本號加 1，手機才會抓到新版。
-const CACHE = 'kansai26-v7';
-const ASSETS = ['./', 'index.html', 'style.css', 'data.js', 'app.js', 'fx.js', 'manifest.webmanifest', 'icon.svg', 'icon-192.png', 'icon-512.png'];
+const CACHE = 'kansai26-v8b';
+const ASSETS = ['./', 'index.html', 'style.css', 'data.js', 'app.js', 'fx.js', 'decor.js', 'manifest.webmanifest', 'icon.svg', 'icon-192.png', 'icon-512.png'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS)).then(() => self.skipWaiting()));
